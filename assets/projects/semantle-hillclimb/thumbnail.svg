@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Semantle: Guess the secret word</title>
+  <desc id="desc">An illustrative game: ocean is cold, river is warm, stream is warmer. Can an AI find the word in fewer guesses?</desc>
+  <rect width="1280" height="720" fill="#102f34"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="70" y="108" fill="#a6d6cc" font-size="40" font-weight="700" letter-spacing="7">SEMANTLE</text>
+    <text x="66" y="233" fill="#fffbed" font-size="107" font-weight="700" letter-spacing="-3">Guess the secret word</text>
+    <g transform="translate(70 316)">
+      <rect width="336" height="187" rx="21" fill="#23464b"/>
+      <text x="31" y="79" fill="#fffbed" font-size="61" font-weight="700">ocean</text>
+      <text x="33" y="145" fill="#c0ddd5" font-size="43">Cold</text>
+    </g>
+    <path d="M428 410h24m-9-10 10 10-10 10" stroke="#a6d6cc" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(472 316)">
+      <rect width="336" height="187" rx="21" fill="#345e55"/>
+      <text x="31" y="79" fill="#fffbed" font-size="61" font-weight="700">river</text>
+      <text x="33" y="145" fill="#e2f3d8" font-size="43">Warm</text>
+    </g>
+    <path d="M830 410h24m-9-10 10 10-10 10" stroke="#a6d6cc" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(874 316)">
+      <rect width="336" height="187" rx="21" fill="#c5ed98"/>
+      <text x="31" y="79" fill="#102f34" font-size="61" font-weight="700">stream</text>
+      <text x="33" y="145" fill="#23464b" font-size="43">Warmer</text>
+    </g>
+    <text x="70" y="637" fill="#fffbed" font-size="55" font-weight="700">Can AI get there in fewer guesses?</text>
+  </g>
+</svg>
