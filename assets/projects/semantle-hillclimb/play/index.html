@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semantle Hillclimbing · Play</title>
+<style>
+:root{color-scheme:light;--ink:#1f2922;--sub:#4b5850;--line:#dbe1dc;--accent:#236544;--light:#eef6f0}
+*{box-sizing:border-box}
+body{margin:0;background:#fafbf9;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main{max-width:41rem;margin:auto;padding:1.25rem 1rem 3rem}
+a{color:var(--accent)}
+h1{font-size:clamp(2rem,7vw,2.8rem);line-height:1.05;margin:1.1rem 0 .6rem}
+h2{font-size:1.1rem;margin:0 0 .6rem}
+p{margin:.5rem 0 1rem}
+button,input,select{font:inherit}
+button{cursor:pointer}button:disabled{cursor:default;opacity:.55}
+.guess-form{display:flex;gap:.45rem;margin-top:1.15rem}
+.guess-form input{background:white;color:inherit;border:1px solid #7f8c81;padding:.65rem .8rem;border-radius:.35rem;min-width:0;flex:1}
+.primary{border:1px solid var(--accent);border-radius:.35rem;background:var(--accent);color:white;padding:.6rem 1rem;font-weight:700}
+.secondary{border:1px solid var(--line);background:white;color:var(--ink);padding:.35rem .65rem;border-radius:.3rem}
+#status{min-height:1.5rem;color:var(--sub);margin:.45rem 0}
+#latest{border:1px solid var(--line);background:var(--light);border-radius:.4rem;padding:.65rem .8rem;margin:.9rem 0}
+.latest-row{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap}
+.latest-row strong{font-size:1.2rem;overflow-wrap:anywhere}
+.eyebrow{font-size:.85rem;color:var(--sub)}
+table{width:100%;border-collapse:collapse;background:white;font-variant-numeric:tabular-nums;margin:.6rem 0 1rem}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:.42rem .35rem}
+td:nth-child(1){color:var(--sub);width:2.4rem}
+td:nth-child(2){overflow-wrap:anywhere}
+th:nth-child(3),td:nth-child(3){text-align:right}
+th:nth-child(4),td:nth-child(4){text-align:right;white-space:nowrap}
+th button{border:0;background:none;color:inherit;padding:.1rem 0;font-weight:700;text-decoration:dotted underline}
+tr.latest{background:var(--light)}
+.prox{font-variant-numeric:tabular-nums;border-radius:.25rem;background:#e8eeeb;color:#3d5146;display:inline-block;padding:.06rem .3rem}
+.warm{background:#e1f1db;color:#1b572e;font-weight:650}
+.answer{background:#21653e;color:white;font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}
+details{border-top:1px solid var(--line);padding-top:.65rem;margin:.75rem 0}
+summary{cursor:pointer;font-weight:650}
+.bot-body{padding:.65rem 0}
+ul.chips{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0}
+.chips button{background:white;border:1px solid var(--line);border-radius:.3rem;padding:.28rem .5rem}
+.guess-link{border:0;background:none;padding:0;text-align:left;color:var(--accent);text-decoration:underline}
+.note{font-size:.88rem;color:var(--sub)}
+#trace li{overflow-wrap:anywhere}
+
+#bot{background:white;border:1px solid var(--line);border-radius:.5rem;padding:.85rem;margin-top:1.1rem}
+.bot-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr));gap:.5rem;margin-bottom:.7rem}
+.bot-counts div{background:var(--light);padding:.45rem .6rem;border-radius:.35rem}
+.bot-counts div>span:first-child{display:block;font-size:.86rem;font-weight:650}
+.bot-counts strong{font-size:1.3rem}
+.index-control{display:flex;align-items:center;gap:.3rem .55rem;flex-wrap:wrap}
+.index-control select{max-width:100%;min-width:0;font-size:.93rem}
+#bot h3{margin:.75rem 0 .25rem;font-size:1rem}#card-message:empty{display:none}
+.card-legend{display:flex;gap:.35rem;flex-wrap:wrap;font-size:.76rem}
+.card-legend span{padding:.12rem .35rem;border-radius:.25rem;border:1px solid var(--line)}
+.word-card,.chips .word-card{color:#233125;border:1px solid #c6d2c8;border-radius:.3rem;padding:.2rem .42rem;overflow-wrap:anywhere;text-align:left;font:inherit}
+.word-card[aria-current=true]{outline:2px solid var(--accent);outline-offset:1px}
+.card-count{font-size:.72rem;margin-left:.32rem;font-variant-numeric:tabular-nums;color:#334c40}
+.word-card.none,.none{background:#f0f1ef!important}
+.word-card.some,.some{background:#ffedbc!important}
+.word-card.all,.all{background:#ccebd5!important}
+.chips li{max-width:100%;display:flex;gap:.15rem;align-items:center;min-width:0}
+.chips .guess-chip{font-size:.78rem;color:var(--accent);padding:.2rem .3rem}
+.tried-label{font-size:.72rem;color:var(--sub)}
+.clue-view{display:flex;align-items:center;gap:.35rem .55rem;flex-wrap:wrap;margin:.65rem 0}
+.clue-scroll{max-width:100%;overflow:auto;margin:.45rem 0 .8rem;border:1px solid var(--line);border-radius:.35rem}
+.clue-table{width:max-content;min-width:100%;margin:0;font-size:.85rem}
+.clue-table th,.clue-table td{padding:.35rem .5rem;text-align:center;width:auto;white-space:nowrap}
+.clue-table thead th{background:#f5f8f5}
+.clue-table th:first-child{position:sticky;left:0;background:#fff;z-index:1;text-align:left;min-width:9rem;max-width:min(12rem,46vw);white-space:normal;box-shadow:1px 0 var(--line)}
+.clue-table .reversal{background:#ffedbc;color:#654600}
+.clue-pick{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
+.clue-pick .guess-chip{font:inherit;font-size:.75rem;padding:.18rem .3rem;color:var(--accent)}
+.clue-meta{font-size:.75rem;color:var(--sub);margin-top:.2rem;font-weight:400}
+.clue-meta button{font:inherit}
+.clue-proof{margin:.4rem 0;font-size:.88rem}
+.clue-proof summary{width:fit-content}
+#alignment:empty,#clue-meta:empty{display:none}
+</style>
+<main>
+<a href="../../../../project-semantle-hillclimb.html">Back to project</a>
+<h1>Guess the secret word</h1>
+<p>Similar meaning, not similar spelling. Guess one word at a time and use the similarity score to get closer.</p>
+<section id="bot" aria-labelledby="bot-title">
+<h2 id="bot-title">Bot and word cards</h2>
+<div id="bot-counts" aria-live="polite" class="bot-counts">
+<div><span>Vamana</span><strong id="count-vamana">…</strong><span class="note"> guesses</span></div>
+<div><span>Fixed opportunistic · 60s winner</span><strong id="count-opportunistic">…</strong><span class="note"> guesses</span></div>
+<div><span>Trail cards</span><strong id="count-trail">…</strong><span class="note"> guesses</span></div>
+</div>
+<div class="index-control"><label for="index">Word-card index</label> <select id="index" disabled><option value="vamana">Vamana</option><option value="opportunistic">Fixed opportunistic · 60s winner</option><option value="trail">Trail cards</option></select></div>
+<p class="note">Click a word to open its card, or click Guess to play it. A new best guess opens its card automatically.</p>
+<div class="card-legend" aria-label="Neighbor progress legend"><span class="none">None guessed</span><span class="some">Some guessed</span><span class="all">All guessed</span></div>
+<details><summary>Starting words</summary><ul id="starts" class="chips"></ul></details>
+<div class="clue-view"><label for="card-mode">Card view</label>
+<select id="card-mode" disabled>
+<option value="annotated">Annotated cards</option><option value="linked">Linked clue book</option><option value="graph">Graph only</option>
+</select></div>
+<h3 id="card-title">Word cards</h3><p id="card-message" class="note"></p>
+<ul id="neighbors" class="chips"></ul><div id="clue-meta" class="note"></div><div id="alignment"></div>
+<details id="clue-help" class="clue-proof"><summary>How the clues work</summary>
+<p>Columns are your guesses, warmest first. A word fits if its rounded similarity scores stay level or fall across the row. Amber marks a score higher than an earlier one. Ties are allowed. These clues use associations between words and your guess order, never the secret or its proximity ranks.</p>
+<p>Only guessed cards contribute clues. You can still type any word or preview a card without guessing it.</p></details>
+<details><summary>Bot solution</summary><p class="note">The bot only sees the order of its own guesses. Revealing its steps also shows the secret word.</p>
+<button id="reveal" class="secondary" disabled>Reveal selected bot’s solution</button>
+<p id="result" role="status"></p>
+<details id="bot-history" hidden><summary>Bot’s guesses in play order</summary><ol id="trace"></ol></details>
+</details>
+</section>
+<form id="form" class="guess-form">
+<input id="word" aria-label="Your guess" placeholder="Enter a word" autocomplete="off" autocapitalize="none" spellcheck="false" required disabled>
+<button id="submit" class="primary" disabled>Guess</button>
+</form>
+<p id="status" role="status">Loading the local game…</p>
+<button id="retry" class="secondary" hidden>Retry loading</button>
+<section id="latest" aria-label="Latest guess" hidden><div class="eyebrow">Latest guess</div><div class="latest-row"><strong id="latest-word"></strong><span id="latest-score"></span><span id="latest-proximity" class="prox"></span></div></section>
+<table id="history-table" aria-label="Guess history" hidden>
+<thead><tr><th scope="col" id="h-order"><button id="sort-order" title="Sort by guess number">#</button></th><th scope="col">Guess</th><th scope="col" id="h-score" aria-sort="descending"><button id="sort-score">Similarity</button></th><th scope="col">Proximity</th></tr></thead>
+<tbody id="guesses"></tbody></table>
+<div id="controls" class="controls" hidden>
+<button id="reset" class="secondary">New word</button>
+<button id="give-up" class="secondary">Give up</button>
+</div>
+<details><summary>What the scores mean</summary>
+<p>Similarity is cosine similarity × 100. Proximity ranks the 1,000 closest words: the answer is 1000/1000, its closest neighbor is 999/1000, and words outside the top 1,000 are cold. Words with exactly equal similarity are ranked alphabetically for proximity; equal scores in your history stay in guess order.</p>
+<p class="note">This is a local research demo inspired by <a href="https://semantle.com/faq/">Semantle</a>, not the daily game. It uses a smaller vocabulary and compressed Word2Vec vectors.</p>
+</details>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let worker,epoch=0,revision=0, rows=[], byWord=new Map(), starts=[], cards=new Map(), focus=null,best=null, latest=null;
+let sort='score',solved=false,busy=true,gameReady=false,clues=null;
+const mode=()=>$('card-mode').value;
+const status=message=>{$('status').textContent=message;};
+const send=(kind,extra={})=>worker.postMessage({kind,epoch,...extra});
+const canGuess=()=>gameReady&&!solved&&!busy;
+function controls(){
+ $('word').disabled=$('submit').disabled=!canGuess();
+ $('give-up').disabled=busy||solved;
+ $('reset').disabled=busy; $('index').disabled=$('card-mode').disabled=!gameReady||busy;
+ $('reveal').disabled=!gameReady||busy;
+ for(const b of document.querySelectorAll('[data-guess]'))b.disabled=!canGuess();
+}
+const showScore=s=>(s*100).toFixed(2);
+const proxText=n=>n===0?'Cold':n+'/1000';
+const proxClass=n=>'prox'+(n===1000?' answer':n>0?' warm':'');
+function wordButton(word){
+ const b=document.createElement('button');
+ b.type='button';b.className='word-card';b.textContent=word;
+ if(word===focus)b.setAttribute('aria-current','true');
+ const neighbors=cards.get(word);
+ if(neighbors){
+   const seen=neighbors.reduce((n,w)=>n+Number(byWord.has(w)),0);
+   const state=seen===0?'none':seen===neighbors.length?'all':'some';
+   b.classList.add(state);b.dataset.progress=state;
+   const label=neighbors.length?seen+'/'+neighbors.length+' neighbors guessed':'No neighbors';
+   const badge=document.createElement('span');badge.className='card-count';badge.textContent=neighbors.length?seen+'/'+neighbors.length:'–';badge.setAttribute('aria-hidden','true');b.append(badge);
+   b.setAttribute('aria-label',word+': '+label+(byWord.has(word)?', already guessed':''));
+   b.title=label;
+ }
+ if(byWord.has(word))b.classList.add('tried');
+ b.onclick=()=>setFocus(word);
+ return b;
+}
+function guessButton(word){
+ const g=document.createElement('button');g.className='secondary guess-chip';g.type='button';g.dataset.guess='';
+ g.textContent='Guess';g.setAttribute('aria-label','Guess '+word);g.disabled=!canGuess();g.onclick=()=>guess(word);
+ return g;
+}
+function chips(id,words){
+ $(id).replaceChildren(...words.map(word=>{
+   const li=document.createElement('li'), b=wordButton(word);li.append(b);
+   if(byWord.has(word)){ const tried=document.createElement('span');tried.className='tried-label';tried.textContent='Guessed';li.append(tried); }
+   else li.append(guessButton(word));
+   return li;
+ }));
+}
+function render(){
+ const ordered=rows.slice().sort((a,b)=>sort==='score'?(b.proximity===1000)-(a.proximity===1000)||b.similarity-a.similarity||a.num-b.num:b.num-a.num);
+ $('h-score').setAttribute('aria-sort',sort==='score'?'descending':'none');
+ $('h-order').setAttribute('aria-sort',sort==='score'?'none':'descending');
+ $('history-table').hidden=!rows.length;
+ $('guesses').replaceChildren(...ordered.map(g=>{
+   const tr=document.createElement('tr');if(g===latest)tr.className='latest';
+   tr.insertCell().textContent=g.num;const card=wordButton(g.word);card.addEventListener('click',()=>$('card-title').scrollIntoView({block:'nearest'}));tr.insertCell().append(card);
+   tr.insertCell().textContent=showScore(g.similarity);
+   const p=document.createElement('span');p.className=proxClass(g.proximity);p.textContent=proxText(g.proximity);tr.insertCell().append(p);return tr;
+ }));
+ chips('starts',starts);
+ renderCards();
+}
+function alignmentTable(entries, order, annotated, bridge=false){
+ const wrap=document.createElement('div');wrap.className='clue-scroll';wrap.tabIndex=0;
+ wrap.setAttribute('role','region');wrap.setAttribute('aria-label','Word associations; scroll for more guesses');
+ const t=document.createElement('table');t.className='clue-table';
+ t.setAttribute('aria-label','Word associations, warmest guess first');
+ const header=t.createTHead().insertRow();
+ function head(row,scope){
+   const h=document.createElement('th');h.scope=scope;row.append(h);return h;
+ }
+ for(const word of [annotated?'Neighbor':bridge?'Bridge word':'Possible word',...order])
+   head(header,'col').textContent=word;
+ const body=t.createTBody();
+ for(const row of entries){
+   const tr=body.insertRow(), name=head(tr,'row'), pick=document.createElement('div');pick.className='clue-pick';
+   pick.append(wordButton(row.word));
+   if(!byWord.has(row.word))pick.append(guessButton(row.word));
+   name.append(pick);
+   const meta=document.createElement('div');meta.className='clue-meta';
+   if(annotated)meta.textContent=byWord.has(row.word)?'Already guessed':row.conflicts?row.conflicts+(row.conflicts===1?' reversed pair':' reversed pairs'):'Fits the order';
+   else {
+     const source=document.createElement('button');source.type='button';source.className='guess-link';source.textContent=row.parent;
+     source.onclick=()=>{$('card-mode').value='annotated';setFocus(row.parent);};
+     meta.append('From ',source);
+   }
+   name.append(meta);
+   row.scores.forEach((score,j)=>{
+     const cell=tr.insertCell();cell.textContent=score;
+     if(row.reversals?.[j]){
+       cell.className='reversal';cell.setAttribute('aria-label',score+' (reversed)');
+     } else {
+       cell.style.backgroundColor='rgba(58,139,96,'+Math.min(.4,.06+Math.max(0,score)*.005)+')';
+     }
+     cell.title=row.word+' · '+order[j]+' · '+score;
+   });
+ }
+ wrap.append(t);return wrap;
+}
+function renderCards(){
+ const alignment=$('alignment'), meta=$('clue-meta'), title=$('card-title'), message=$('card-message');
+ alignment.replaceChildren();meta.replaceChildren();message.textContent='';chips('neighbors',[]);
+ $('clue-help').hidden=mode()==='graph';
+ if(mode()==='linked'){
+   title.textContent='Linked clue book';
+   if(solved){message.textContent='Start a new word to use the clue book again.';return;}
+   if(!rows.length){message.textContent='Make a guess to open its card and gather clues from its neighbors.';return;}
+   if(!clues){message.textContent='Checking your guessed cards…';return;}
+   if(clues.rows.length){
+     meta.textContent=clues.remaining+' of '+clues.frontier+' untried links fit your guess order'+(clues.remaining>clues.rows.length?' (showing the first '+clues.rows.length+')':'')+'.';
+     alignment.append(alignmentTable(clues.rows,clues.order,false));
+   } else if(clues.bridge){
+     const b=clues.bridge;
+     meta.textContent='No links fit. Try this bridge to open more cards: '+b.conflicts+(b.conflicts===1?' reversed pair':' reversed pairs')+'.';
+     const why=document.createElement('details'), label=document.createElement('summary'), rule=document.createElement('p');
+     why.className='clue-proof';label.textContent='Why this bridge?';
+     rule.textContent='Of '+b.tested+' untried neighbors on your 12 warmest cards (or the next unfinished card), this one has the fewest reversed pairs. Ties favor the warmer card, then printed order.';
+     why.append(label,rule);
+     alignment.append(alignmentTable([b],clues.order,false,true),why);
+   } else message.textContent='No untried links remain on your guessed cards. Try a new word in the guess box.';
+   if(focus){
+     const open=document.createElement('button');open.type='button';open.className='guess-link';open.textContent='View card for '+focus;
+     open.onclick=()=>{$('card-mode').value='annotated';setFocus(focus);};
+     meta.append(document.createElement('br'),open);
+   }
+   return;
+ }
+ title.textContent=focus?'Neighbors of “'+focus+'”':'Word cards';
+ if(focus&&cards.has(focus)){
+   if(clues?.rows.length && mode()==='annotated'&&!solved){
+     meta.textContent='Neighbors in printed order. Amber scores reverse at least one warmer–colder pair.';
+     alignment.append(alignmentTable(clues.rows,clues.order,true));
+   } else {
+     chips('neighbors',cards.get(focus));
+     message.textContent=!cards.get(focus).length?'This word has no neighbors in this index.':mode()==='annotated'&&!byWord.has(focus)?'Guess this word to show its annotations and add its links to the clue book.':'';
+   }
+ } else message.textContent=focus?'Loading card…':starts.length?'Choose a starting word to inspect its card, or make a guess.':'Loading word cards…';
+}
+function requestCards(){
+ if(gameReady)send('cards',{index:$('index').value,mode:mode(),focus,words:rows.map(g=>g.word),revision:++revision});
+}
+function setFocus(word){
+ if(!gameReady)return;
+ if(mode()==='linked')$('card-mode').value='annotated';
+ focus=word;clues=null;render();requestCards();
+}
+function reset(){
+ epoch++;revision=0;rows=[];byWord.clear();cards.clear();starts=[];best=latest=focus=clues=null;solved=false;busy=true;gameReady=false;
+ $('latest').hidden=true;for(const id of ['latest-word','latest-score','latest-proximity'])$(id).textContent='';
+ $('word').value='';$('result').textContent='';$('bot-history').hidden=true;$('trace').replaceChildren();
+ for(const id of ['vamana','opportunistic','trail'])$('count-'+id).textContent='…';
+ render();controls();status('Picking a word and running the bots…');
+ const t=new URLSearchParams(location.search).get('test-id');
+ send('new',{id:t===null?undefined:Number(t)});
+}
+function guess(word){
+ if(!canGuess()||!word)return;
+ if(byWord.has(word)){status('You already guessed “'+word+'”.');$('word').select();return;}
+ busy=true;controls();send('guess',{guess:word});
+}
+function begin(){
+ if(worker)worker.terminate();
+ $('retry').hidden=true;status('Loading the local game…');worker=new Worker('cards-worker.js');
+ worker.onerror=()=>{status('Could not load the local game.');$('retry').hidden=false;};
+ worker.onmessage=({data:d})=>{
+   if(d.epoch!==epoch)return;
+   if(d.kind==='ready'){reset();return;}
+   if(d.kind==='new'){
+     busy=false;gameReady=true;$('controls').hidden=false;
+     $('count-vamana').textContent=d.counts.vamana;
+     $('count-opportunistic').textContent=d.counts.opportunistic;
+     $('count-trail').textContent=d.counts.trail;
+     status('Ready to guess.');requestCards();
+   }
+   if(d.kind==='guess'){
+     busy=false;clues=null;latest={...d,num:rows.length+1};rows.push(latest);byWord.set(d.word,latest);
+     $('latest').hidden=false;$('latest-word').textContent=d.word;$('latest-score').textContent=showScore(d.similarity);
+     $('latest-proximity').textContent=proxText(d.proximity);$('latest-proximity').className=proxClass(d.proximity);
+     $('word').value='';solved=d.solved;
+     status(solved?'You found it in '+rows.length+' '+(rows.length===1?'guess!':'guesses!'):rows.length+(rows.length===1?' guess':' guesses'));
+     if(best===null||d.similarity>best.similarity){best=latest;focus=d.word;}
+     render();requestCards();
+   }
+   if(d.kind==='unknown'){busy=false;status('“'+d.word+'” isn’t in this vocabulary.');}
+   if(d.kind==='cards'&&d.revision===revision){
+     starts=d.starts;clues=d.clues;
+     for(const [word,row] of d.cards)cards.set(word,row);
+     render();
+   }
+   if(d.kind==='give-up'){busy=false;solved=true;status('The secret word was “'+d.answer+'”.');clues=null;render();}
+   if(d.kind==='bot'){
+     busy=false;solved=true;$('result').textContent='The bot found “'+d.answer+'” in '+d.trace.length+' guesses.';
+     $('bot-history').hidden=false;
+     $('trace').replaceChildren(...d.trace.map(w=>{const li=document.createElement('li');li.textContent=w;return li;}));
+     status('Bot solution revealed. Start a new word to play again.');clues=null;render();
+   }
+   if(d.kind==='error'&&(d.operation!=='cards'||d.revision===revision)){
+     busy=false;status('The local game couldn’t finish that action.');console.error(d.error);
+     $('retry').hidden=false;
+   }
+   controls();if(canGuess()&&(d.kind==='guess'||d.kind==='unknown'))$('word').focus();
+ };
+ send('init');
+}
+$('form').onsubmit=event=>{event.preventDefault();guess($('word').value.trim().toLowerCase());};
+$('sort-order').onclick=()=>{sort='order';render();};
+$('sort-score').onclick=()=>{sort='score';render();};
+$('card-mode').onchange=()=>{clues=null;render();requestCards();};
+$('index').onchange=()=>{
+ clues=null;cards.clear();starts=[];$('result').textContent='';$('bot-history').hidden=true;$('trace').replaceChildren();
+ render();requestCards();
+};
+$('retry').onclick=begin;
+$('reset').onclick=()=>{if(!rows.length||solved||confirm('Start a new word and clear your guesses?'))reset();};
+$('give-up').onclick=()=>{if(confirm('Reveal the secret word?')){busy=true;controls();send('give-up');}};
+$('reveal').onclick=()=>{if(!solved&&!confirm('Reveal the answer and bot guesses?'))return;busy=true;controls();$('result').textContent='Loading the bot solution…';send('bot',{index:$('index').value});};
+begin();
+</script>
