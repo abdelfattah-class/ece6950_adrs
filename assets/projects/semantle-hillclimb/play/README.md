@@ -21,16 +21,13 @@ complete WASM traces matched the reference (8 targets per index). Floating
 point reduction order can differ from NumPy on very close similarities, and
 quantized vectors need not match full-precision feedback.
 
-The course page only embeds the demo when all required files are present in
-the Jekyll source. The runtime inputs are `data/vocab.bin.gz`,
-`data/vectors.bin.gz`, and the `data/{vamana,opportunistic,trail}.cards.gz`
-graphs. They are ready locally but excluded from Git until redistribution
-of the compressed Google News model is confirmed. The original Word2Vec
-project is at https://code.google.com/archive/p/word2vec/; the Gensim
-catalog does not identify a separate license for this particular model.
-A build without the payload shows a text notice, not a broken demo.
-Once approved, include only those five data files, not the old solver,
-the previous runtime, or private research files.
+The course page embeds the demo when all runtime files are present. The
+payload in `data/` includes the ordered vocabulary, a 6-bit quantized subset
+of the Google News pretrained Word2Vec vectors (34,808 words), and the
+ordered Vamana, Fixed opportunistic, and Trail adjacency lists. The original
+vectors were released by the [Google Word2Vec project](https://code.google.com/archive/p/word2vec/).
+The vectors here are a subset and have been compressed for browser use.
+The legacy solver and Python runtime are not needed or shipped.
 
 ## Clue views
 
