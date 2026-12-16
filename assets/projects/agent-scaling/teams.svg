@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="568" viewBox="0 0 960 568" font-family="Arial, sans-serif">
+<title>Mean score and total inference cost across four tasks</title>
+<rect width="100%" height="100%" fill="#f5f7f9"/>
+<text x="26" y="40" fill="#465e72" font-size="21" font-weight="600" text-anchor="start">Setup</text>
+<text x="258" y="40" fill="#465e72" font-size="21" font-weight="600" text-anchor="middle">Agents</text>
+<text x="342" y="40" fill="#24678a" font-size="21" font-weight="600" text-anchor="start">Mean score</text>
+<text x="656" y="40" fill="#ae233e" font-size="21" font-weight="600" text-anchor="start">Total cost (USD)</text>
+<rect x="26" y="64" width="906.00" height="1" rx="0" fill="#d9e2e9"/>
+<text x="26" y="103" fill="#152c40" font-size="23" font-weight="600" text-anchor="start">Solo Codex</text>
+<text x="258" y="103" fill="#465e72" font-size="23" font-weight="400" text-anchor="middle">1</text>
+<rect x="342" y="86" width="152.84" height="20" rx="2" fill="#24678a"/>
+<text x="505" y="103" fill="#24678a" font-size="22" font-weight="600" text-anchor="start">35.1</text>
+<rect x="656" y="86" width="21.08" height="20" rx="2" fill="#ae233e"/>
+<text x="687" y="103" fill="#ae233e" font-size="22" font-weight="600" text-anchor="start">$1.26</text>
+<rect x="26" y="126" width="906.00" height="1" rx="0" fill="#d9e2e9"/>
+<text x="26" y="165" fill="#152c40" font-size="23" font-weight="600" text-anchor="start">Lead + helpers</text>
+<text x="258" y="165" fill="#465e72" font-size="23" font-weight="400" text-anchor="middle">4</text>
+<rect x="342" y="148" width="172.34" height="20" rx="2" fill="#24678a"/>
+<text x="524" y="165" fill="#24678a" font-size="22" font-weight="600" text-anchor="start">39.6</text>
+<rect x="656" y="148" width="99.82" height="20" rx="2" fill="#ae233e"/>
+<text x="766" y="165" fill="#ae233e" font-size="22" font-weight="600" text-anchor="start">$5.94</text>
+<text x="26" y="209" fill="#152c40" font-size="23" font-weight="600" text-anchor="start">Lead + helpers</text>
+<text x="258" y="209" fill="#465e72" font-size="23" font-weight="400" text-anchor="middle">8</text>
+<rect x="342" y="192" width="168.20" height="20" rx="2" fill="#24678a"/>
+<text x="520" y="209" fill="#24678a" font-size="22" font-weight="600" text-anchor="start">38.7</text>
+<rect x="656" y="192" width="155.61" height="20" rx="2" fill="#ae233e"/>
+<text x="822" y="209" fill="#ae233e" font-size="22" font-weight="600" text-anchor="start">$9.26</text>
+<rect x="26" y="232" width="906.00" height="1" rx="0" fill="#d9e2e9"/>
+<text x="26" y="271" fill="#152c40" font-size="23" font-weight="600" text-anchor="start">Terra</text>
+<text x="258" y="271" fill="#465e72" font-size="23" font-weight="400" text-anchor="middle">4</text>
+<rect x="342" y="254" width="182.27" height="20" rx="2" fill="#24678a"/>
+<text x="534" y="271" fill="#24678a" font-size="22" font-weight="600" text-anchor="start">41.9</text>
+<rect x="656" y="254" width="88.83" height="20" rx="2" fill="#ae233e"/>
+<text x="755" y="271" fill="#ae233e" font-size="22" font-weight="600" text-anchor="start">$5.29</text>
+<text x="26" y="315" fill="#152c40" font-size="23" font-weight="600" text-anchor="start">Terra</text>
+<text x="258" y="315" fill="#465e72" font-size="23" font-weight="400" text-anchor="middle">8</text>
+<rect x="342" y="298" width="215.34" height="20" rx="2" fill="#24678a"/>
+<text x="567" y="315" fill="#24678a" font-size="22" font-weight="600" text-anchor="start">49.5</text>
+<rect x="656" y="298" width="184.13" height="20" rx="2" fill="#ae233e"/>
+<text x="850" y="315" fill="#ae233e" font-size="22" font-weight="600" text-anchor="start">$10.96</text>
+<rect x="26" y="338" width="906.00" height="1" rx="0" fill="#d9e2e9"/>
+<text x="26" y="377" fill="#152c40" font-size="23" font-weight="600" text-anchor="start">CORAL</text>
+<text x="258" y="377" fill="#465e72" font-size="23" font-weight="400" text-anchor="middle">4</text>
+<rect x="342" y="360" width="146.81" height="20" rx="2" fill="#24678a"/>
+<text x="499" y="377" fill="#24678a" font-size="22" font-weight="600" text-anchor="start">33.7</text>
+<rect x="656" y="360" width="126.89" height="20" rx="2" fill="#ae233e"/>
+<text x="793" y="377" fill="#ae233e" font-size="22" font-weight="600" text-anchor="start">$7.55</text>
+<text x="26" y="421" fill="#152c40" font-size="23" font-weight="600" text-anchor="start">CORAL</text>
+<text x="258" y="421" fill="#465e72" font-size="23" font-weight="400" text-anchor="middle">8</text>
+<rect x="342" y="404" width="178.17" height="20" rx="2" fill="#24678a"/>
+<text x="530" y="421" fill="#24678a" font-size="22" font-weight="600" text-anchor="start">41.0</text>
+<rect x="656" y="404" width="182.83" height="20" rx="2" fill="#ae233e"/>
+<text x="849" y="421" fill="#ae233e" font-size="22" font-weight="600" text-anchor="start">$10.88</text>
+<rect x="26" y="444" width="906.00" height="1" rx="0" fill="#d9e2e9"/>
+<text x="26" y="483" fill="#152c40" font-size="23" font-weight="600" text-anchor="start">Custom Codex</text>
+<text x="258" y="483" fill="#465e72" font-size="23" font-weight="400" text-anchor="middle">4</text>
+<rect x="342" y="466" width="187.54" height="20" rx="2" fill="#24678a"/>
+<text x="540" y="483" fill="#24678a" font-size="22" font-weight="600" text-anchor="start">43.1</text>
+<rect x="656" y="466" width="92.48" height="20" rx="2" fill="#ae233e"/>
+<text x="758" y="483" fill="#ae233e" font-size="22" font-weight="600" text-anchor="start">$5.50</text>
+<text x="26" y="527" fill="#152c40" font-size="23" font-weight="600" text-anchor="start">Custom Codex</text>
+<text x="258" y="527" fill="#465e72" font-size="23" font-weight="400" text-anchor="middle">8</text>
+<rect x="342" y="510" width="206.72" height="20" rx="2" fill="#24678a"/>
+<text x="559" y="527" fill="#24678a" font-size="22" font-weight="600" text-anchor="start">47.5</text>
+<rect x="656" y="510" width="188.23" height="20" rx="2" fill="#ae233e"/>
+<text x="854" y="527" fill="#ae233e" font-size="22" font-weight="600" text-anchor="start">$11.20</text>
+</svg>
