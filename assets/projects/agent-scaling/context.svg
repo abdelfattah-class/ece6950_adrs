@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" font-family="Arial, sans-serif">
+<title>Compactions, score changes and mean inference cost per task across six tasks</title>
+<rect width="100%" height="100%" fill="#f5f7f9"/>
+<text x="22" y="59" fill="#465e72" font-size="21" font-weight="600" text-anchor="start">Model</text>
+<text x="308" y="35" fill="#152c40" font-size="21" font-weight="600" text-anchor="middle">Compactions</text>
+<text x="522" y="35" fill="#152c40" font-size="21" font-weight="600" text-anchor="middle">Score change</text>
+<text x="792" y="35" fill="#152c40" font-size="21" font-weight="600" text-anchor="middle">Mean cost per task</text>
+<rect x="228" y="54" width="14.00" height="14" rx="2" fill="#24678a"/>
+<text x="248" y="68" fill="#24678a" font-size="19" font-weight="600" text-anchor="start">64K</text>
+<rect x="307" y="54" width="14.00" height="14" rx="2" fill="#ae233e"/>
+<text x="327" y="68" fill="#ae233e" font-size="19" font-weight="600" text-anchor="start">180K</text>
+<text x="470" y="69" fill="#465e72" font-size="19" font-weight="600" text-anchor="middle">Mean</text>
+<text x="572" y="69" fill="#465e72" font-size="19" font-weight="600" text-anchor="middle">Median</text>
+<text x="685" y="69" fill="#24678a" font-size="19" font-weight="600" text-anchor="middle">64K</text>
+<text x="790" y="69" fill="#ae233e" font-size="19" font-weight="600" text-anchor="middle">180K</text>
+<text x="897" y="69" fill="#465e72" font-size="19" font-weight="600" text-anchor="middle">Change</text>
+<rect x="411" y="18" width="1.00" height="321" rx="0" fill="#d9e2e9"/>
+<rect x="633" y="18" width="1.00" height="321" rx="0" fill="#d9e2e9"/>
+<rect x="22" y="86" width="916.00" height="1" rx="0" fill="#d9e2e9"/>
+<text x="22" y="134" fill="#152c40" font-size="23" font-weight="600" text-anchor="start">GLM-4.7 Flash</text>
+<rect x="213" y="105" width="140.42" height="17" rx="2" fill="#24678a"/>
+<text x="361" y="121" fill="#24678a" font-size="20" font-weight="600" text-anchor="start">118</text>
+<rect x="213" y="131" width="26.18" height="17" rx="2" fill="#ae233e"/>
+<text x="247" y="147" fill="#ae233e" font-size="20" font-weight="600" text-anchor="start">22</text>
+<text x="470" y="134" fill="#152c40" font-size="24" font-weight="600" text-anchor="middle">+2.0</text>
+<text x="572" y="134" fill="#152c40" font-size="24" font-weight="600" text-anchor="middle">+1.2</text>
+<text x="685" y="134" fill="#24678a" font-size="22" font-weight="600" text-anchor="middle">$0.73</text>
+<text x="790" y="134" fill="#ae233e" font-size="22" font-weight="600" text-anchor="middle">$0.87</text>
+<text x="897" y="134" fill="#152c40" font-size="23" font-weight="600" text-anchor="middle">+19%</text>
+<rect x="22" y="170" width="916.00" height="1" rx="0" fill="#d9e2e9"/>
+<text x="22" y="218" fill="#152c40" font-size="23" font-weight="600" text-anchor="start">GLM-4.7</text>
+<rect x="213" y="189" width="39.27" height="17" rx="2" fill="#24678a"/>
+<text x="260" y="205" fill="#24678a" font-size="20" font-weight="600" text-anchor="start">33</text>
+<rect x="213" y="215" width="7.14" height="17" rx="2" fill="#ae233e"/>
+<text x="228" y="231" fill="#ae233e" font-size="20" font-weight="600" text-anchor="start">6</text>
+<text x="470" y="218" fill="#152c40" font-size="24" font-weight="600" text-anchor="middle">−1.9</text>
+<text x="572" y="218" fill="#152c40" font-size="24" font-weight="600" text-anchor="middle">−0.1</text>
+<text x="685" y="218" fill="#24678a" font-size="22" font-weight="600" text-anchor="middle">$1.67</text>
+<text x="790" y="218" fill="#ae233e" font-size="22" font-weight="600" text-anchor="middle">$2.70</text>
+<text x="897" y="218" fill="#152c40" font-size="23" font-weight="600" text-anchor="middle">+62%</text>
+<rect x="22" y="254" width="916.00" height="1" rx="0" fill="#d9e2e9"/>
+<text x="22" y="302" fill="#152c40" font-size="23" font-weight="600" text-anchor="start">Kimi K3</text>
+<rect x="213" y="273" width="89.25" height="17" rx="2" fill="#24678a"/>
+<text x="310" y="289" fill="#24678a" font-size="20" font-weight="600" text-anchor="start">75</text>
+<rect x="213" y="299" width="22.61" height="17" rx="2" fill="#ae233e"/>
+<text x="244" y="315" fill="#ae233e" font-size="20" font-weight="600" text-anchor="start">19</text>
+<text x="470" y="302" fill="#152c40" font-size="24" font-weight="600" text-anchor="middle">+0.8</text>
+<text x="572" y="302" fill="#152c40" font-size="24" font-weight="600" text-anchor="middle">−0.6</text>
+<text x="685" y="302" fill="#24678a" font-size="22" font-weight="600" text-anchor="middle">$16.49</text>
+<text x="790" y="302" fill="#ae233e" font-size="22" font-weight="600" text-anchor="middle">$19.40</text>
+<text x="897" y="302" fill="#152c40" font-size="23" font-weight="600" text-anchor="middle">+18%</text>
+</svg>

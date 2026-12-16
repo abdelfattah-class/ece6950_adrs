@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="196" viewBox="0 0 1620 294" role="img" aria-labelledby="title desc">
+  <title id="title">Team structures for four agents</title>
+  <desc id="desc">A working lead with three helpers, a dedicated coordinator with three workers, and four equal peers.</desc>
+  <style>
+    text {font:600 26px Helvetica, Arial, "Liberation Sans", sans-serif; text-anchor:middle; fill:#1F5E82}
+    .heading {font-size:32px; font-weight:700; fill:#17202A}
+    .links {fill:none; stroke:#9DA4AC; stroke-width:4}
+    .workers {fill:#DFEAF1; stroke:#1F5E82; stroke-width:2}
+    .lead {fill:#1F5E82}
+    .manager {fill:#B31B32}
+    .on-lead {fill:#fff}
+  </style>
+  <rect width="1620" height="294" fill="#f5f7f9"/>
+  <path d="M540 24V270 M1080 24V270" stroke="#d9e2e9" stroke-width="2"/>
+  <g transform="translate(20 76)">
+    <text x="250" y="-25" class="heading">Lead and helpers</text>
+        <path class="links" d="M250 58 V97 M79 137 V97 H421 V137 M250 97 V137"/>
+        <rect class="lead" x="143" y="9" width="214" height="55" rx="5"/>
+        <text class="on-lead" x="250" y="44">Lead</text>
+        <g class="workers"><rect x="17" y="137" width="124" height="53" rx="5"/><rect x="188" y="137" width="124" height="53" rx="5"/><rect x="359" y="137" width="124" height="53" rx="5"/></g>
+        <text x="79" y="171">Helper</text><text x="250" y="171">Helper</text><text x="421" y="171">Helper</text>
+  </g>
+  <g transform="translate(560 76)">
+    <text x="250" y="-25" class="heading">Dedicated coordinator</text>
+        <path class="links" d="M250 58 V97 M79 137 V97 H421 V137 M250 97 V137"/>
+        <rect class="manager" x="136" y="9" width="228" height="55" rx="5"/>
+        <text class="on-lead" x="250" y="44">Coordinator</text>
+        <g class="workers"><rect x="17" y="137" width="124" height="53" rx="5"/><rect x="188" y="137" width="124" height="53" rx="5"/><rect x="359" y="137" width="124" height="53" rx="5"/></g>
+        <text x="79" y="171">Worker</text><text x="250" y="171">Worker</text><text x="421" y="171">Worker</text>
+  </g>
+  <g transform="translate(1100 76)">
+    <text x="250" y="-25" class="heading">Equal peers</text>
+        <path class="links" d="M150 40 H350 M150 163 H350 M150 40 V163 M350 40 V163"/>
+        <g class="workers"><rect x="76" y="13" width="148" height="53" rx="5"/><rect x="276" y="13" width="148" height="53" rx="5"/><rect x="76" y="137" width="148" height="53" rx="5"/><rect x="276" y="137" width="148" height="53" rx="5"/></g>
+        <text x="150" y="47">Peer</text><text x="350" y="47">Peer</text><text x="150" y="171">Peer</text><text x="350" y="171">Peer</text>
+  </g>
+</svg>
